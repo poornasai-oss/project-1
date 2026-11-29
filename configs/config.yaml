@@ -1,0 +1,45 @@
+project:
+  name: "churn-ml-pipeline"
+  version: "1.0.0"
+  random_state: 42
+
+data:
+  raw_path: "data/raw/customer_churn_snapshot.csv"
+  target_col: "churned_30d"
+  id_col: "customer_id"
+  test_size: 0.20
+
+features:
+  numeric:
+    - tenure_months
+    - rolling_3m_spend_avg
+    - spend_velocity_ratio
+    - late_payment_count_90d
+    - usage_decay_14d_vs_60d
+    - days_since_last_login
+    - unresolved_ticket_count
+    - avg_csat_90d
+  categorical:
+    - plan_tier
+    - contract_type
+    - payment_method
+
+model:
+  algorithm: "xgboost"
+  calibration_method: "isotonic"
+  xgb_params:
+    n_estimators: 200
+    max_depth: 4
+    learning_rate: 0.05
+    subsample: 0.85
+    colsample_bytree: 0.85
+    eval_metric: "aucpr"
+
+artifacts:
+  model_dir: "artifacts"
+  pipeline_path: "artifacts/churn_model_pipeline.joblib"
+  metrics_path: "artifacts/metrics.json"
+
+serving:
+  high_risk_threshold: 0.45
+  lost_cause_threshold: 0.92

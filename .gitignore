@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+mlruns/
+mlartifacts/
+artifacts/
+data/raw/*.csv
+data/raw/*.parquet
+data/processed/
+.DS_Store
