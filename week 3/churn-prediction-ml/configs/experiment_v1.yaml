@@ -1,0 +1,10 @@
+experiment_name: churn_rf_baseline_v1
+random_state: 42
+test_size: 0.20
+cv_folds: 5
+model:
+  type: random_forest
+  n_estimators: 200
+  max_depth: 10
+  min_samples_leaf: 4
+  class_weight: balanced_subsample
